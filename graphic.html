@@ -1,0 +1,223 @@
+<title>Amie — Required Encounters graphic</title>
+<style>
+  :root {
+    --ground: #0B3A44;
+    --ground-2: #0E4650;
+    --card: #FFFFFF;
+    --ink: #0B3A44;
+    --ink-soft: #14555F;
+    --muted: #6E8A92;
+    --muted-2: #94ABB1;
+    --line: #EAF0F0;
+    --row-selected: #EDF6F6;
+    --send: #A9E6DF;
+    --send-ink: #0B3A44;
+    --blue: #2F6BEA;
+    --font: 'Synthese', 'Helvetica Neue', 'Arial', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  .stage {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .canvas {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    aspect-ratio: 1456 / 1084;
+    background:
+      radial-gradient(120% 120% at 88% 8%, rgba(47,107,234,0.18) 0%, rgba(47,107,234,0) 42%),
+      linear-gradient(160deg, var(--ground-2) 0%, var(--ground) 55%);
+    border-radius: 18px;
+    overflow: hidden;
+    container-type: size;
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---------- Patient table card ---------- */
+  .table-card {
+    position: absolute;
+    left: 31.9%;
+    top: 39%;
+    width: 74%;
+    height: 35%;
+    background: var(--card);
+    border-top-left-radius: 3.2cqw;
+    border-bottom-left-radius: 3.2cqw;
+    box-shadow: 0 3cqw 6cqw rgba(4,26,31,0.28);
+    padding: 2.2cqw 0 0 3cqw;
+    overflow: hidden;
+  }
+
+  .thead {
+    display: grid;
+    grid-template-columns: 20cqw 20cqw 6.5cqw 1fr;
+    align-items: center;
+    color: var(--muted-2);
+    font-size: 1.55cqw;
+    letter-spacing: 0.02em;
+    padding-bottom: 1.3cqw;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 20cqw 20cqw 6.5cqw 1fr;
+    align-items: center;
+    height: 5.3cqw;
+    font-size: 1.95cqw;
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+  }
+  .row:first-of-type { border-top: none; }
+  .row.selected {
+    background: var(--row-selected);
+    border-radius: 1.4cqw;
+    border-top-color: transparent;
+    margin-left: -1.4cqw;
+    padding-left: 1.4cqw;
+  }
+  .row.selected + .row { border-top-color: transparent; }
+
+  .name { display: flex; align-items: center; gap: 1.5cqw; }
+  .avatar {
+    width: 3.3cqw; height: 3.3cqw; border-radius: 50%;
+    flex: 0 0 auto;
+    display: grid; place-items: center;
+    color: #fff; font-size: 1.4cqw; font-weight: 600;
+  }
+  .a1 { background: linear-gradient(140deg,#2F6BEA,#1F9AA8); }
+  .a2 { background: linear-gradient(140deg,#4FB6C0,#2E7D8A); }
+  .a3 { background: linear-gradient(140deg,#7FA8E8,#3F6BD8); }
+  .a4 { background: linear-gradient(140deg,#2FB4A3,#1C6F78); }
+
+  .provider { color: var(--ink-soft); }
+  .num, .dob { font-variant-numeric: tabular-nums; color: var(--ink); }
+
+  /* ---------- Notification card ---------- */
+  .notif {
+    position: absolute;
+    left: 5.4%;
+    top: 8.1%;
+    width: 36%;
+    background: var(--card);
+    border-radius: 2.4cqw;
+    box-shadow: 0 3.5cqw 7cqw rgba(4,26,31,0.32);
+    padding: 2.4cqw 2.6cqw 2.8cqw;
+  }
+  .notif-head {
+    display: flex; align-items: center; gap: 1.2cqw;
+    margin-bottom: 1.9cqw;
+  }
+  .notif-head .clock { width: 2.4cqw; height: 2.4cqw; flex: 0 0 auto; }
+  .notif-head .title {
+    font-size: 1.9cqw; font-weight: 600; color: var(--ink);
+    flex: 1 1 auto;
+  }
+  .notif-head .now { font-size: 1.75cqw; color: var(--muted); }
+
+  .notif-body {
+    background: #F4F8F8;
+    border-radius: 1.6cqw;
+    padding: 1.9cqw 2cqw;
+    font-size: 1.95cqw;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+  .notif-body b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Chat input ---------- */
+  .chat {
+    position: absolute;
+    left: 17.6%;
+    top: 79%;
+    width: 48%;
+    height: 7.9%;
+    background: var(--card);
+    border-radius: 2.4cqw;
+    box-shadow: 0 3cqw 6cqw rgba(4,26,31,0.28);
+    display: flex; align-items: center;
+    padding: 0 1.2cqw 0 3cqw;
+    gap: 1.5cqw;
+  }
+  .chat .prompt {
+    flex: 1 1 auto;
+    font-size: 1.95cqw; color: var(--ink);
+    white-space: nowrap;
+  }
+  .send {
+    width: 5.2cqw; height: 5.2cqw; flex: 0 0 auto;
+    border-radius: 1.5cqw;
+    background: linear-gradient(140deg, var(--send) 0%, #8FD9E6 100%);
+    display: grid; place-items: center;
+  }
+  .send svg { width: 2.4cqw; height: 2.4cqw; }
+</style>
+
+<div class="stage">
+  <div class="canvas">
+
+    <!-- Patient table -->
+    <div class="table-card">
+      <div class="thead">
+        <span>Name</span><span>Provider</span><span>EMR#</span><span>DOB</span>
+      </div>
+      <div class="row selected">
+        <span class="name"><span class="avatar a1">OB</span>Olivia Bennett</span>
+        <span class="provider">Dr. Daniel P.</span>
+        <span class="num">327</span>
+        <span class="dob">10/21/1994</span>
+      </div>
+      <div class="row">
+        <span class="name"><span class="avatar a2">AM</span>Alex Moreno</span>
+        <span class="provider">Dr. Norman S.</span>
+        <span class="num">309</span>
+        <span class="dob">03/25/1987</span>
+      </div>
+      <div class="row">
+        <span class="name"><span class="avatar a3">HS</span>Harper Sharp</span>
+        <span class="provider">Dr. Norman S.</span>
+        <span class="num">329</span>
+        <span class="dob">03/16/1987</span>
+      </div>
+      <div class="row">
+        <span class="name"><span class="avatar a4">ES</span>Emma Smith</span>
+        <span class="provider">Dr. Daniel P.</span>
+        <span class="num">425</span>
+        <span class="dob">08/15/1979</span>
+      </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notif">
+      <div class="notif-head">
+        <svg class="clock" viewBox="0 0 24 24" fill="none" stroke="#0B3A44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 3.5 2.2 6"/><path d="M19 3.5 21.8 6"/>
+          <circle cx="12" cy="13" r="7.3"/>
+          <path d="M12 9.6V13l2.4 1.6"/>
+        </svg>
+        <span class="title">Required Encounters</span>
+        <span class="now">Now</span>
+      </div>
+      <div class="notif-body">
+        The biopsychosocial assessment for <b>Olivia Bennett</b> is due within the next <b>2 hours</b> to meet required documentation timelines.
+      </div>
+    </div>
+
+    <!-- Chat input -->
+    <div class="chat">
+      <span class="prompt">Help me write a DAP note for Olivia Bennett</span>
+      <span class="send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0B3A44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-8-8-4Z"/>
+        </svg>
+      </span>
+    </div>
+
+  </div>
+</div>
